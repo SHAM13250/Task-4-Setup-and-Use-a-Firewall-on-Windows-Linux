@@ -1,0 +1,31 @@
+1.sudo ufw status
+2.sudo ufw status numbered
+3.sudo ufw deny 23/tcp
+4.telnet localhost 23
+5.telnet <IP_of_target> 23 >> ip 10.0.2.15
+6.sudo ufw allow 22/tcp
+7.sudo ufw delete deny 23/tcp
+8.
+sudo ufw status numbered
+sudo ufw deny 23/tcp
+sudo ufw allow 22/tcp
+sudo ufw delete deny 23/tcp
+
+
+another method
+
+
+1.sudo ufw status
+2.sudo apt update && sudo apt install ufw -y
+3.sudo ufw enable
+4.sudo ufw status numbered
+5.sudo ufw deny 23/tcp
+6.telnet localhost 23
+7.sudo ufw allow 22/tcp
+8.sudo ufw delete deny 23/tcp
+
+ 9. 
+sudo iptables -A INPUT -p tcp --dport 23 -j DROP
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+sudo iptables -L -n -v
+sudo iptables -D INPUT -p tcp --dport 23 -j DROP
